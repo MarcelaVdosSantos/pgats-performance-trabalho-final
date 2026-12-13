@@ -1,0 +1,421 @@
+C:\projetos\pgats-performance\pgats-performance-trabalho-final\tests>k6 run test1.js
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: test1.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 5 max VUs, 38s max duration (incl. graceful stop):
+              * default: 5 looping VUs for 8s (gracefulStop: 30s)
+
+INFO[0003] 201                                           source=console
+INFO[0003] 201                                           source=console
+INFO[0003] 201                                           source=console
+INFO[0003] 201                                           source=console
+INFO[0003] 201                                           source=console
+INFO[0005] 201                                           source=console
+INFO[0005] 201                                           source=console
+INFO[0005] 201                                           source=console
+INFO[0005] 201                                           source=console
+INFO[0005] 201                                           source=console
+INFO[0007] 201                                           source=console
+INFO[0007] 201                                           source=console
+INFO[0007] 201                                           source=console
+INFO[0007] 201                                           source=console
+INFO[0007] 201                                           source=console
+INFO[0009] 201                                           source=console
+INFO[0009] 201                                           source=console
+INFO[0009] 201                                           source=console
+INFO[0009] 201                                           source=console
+INFO[0009] 201                                           source=console
+
+
+  █ THRESHOLDS 
+
+    cad_user_duration
+    ✓ 'p(95)<500' p(95)=292.95874
+
+    cad_user_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+    criar_categoria_duration
+    ✓ 'p(95)<400' p(95)=4.250995
+
+    criar_categoria_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+    criar_categoria_last_body_length
+    ✓ 'value>0' value=46
+
+    fluxos_completos_sucesso
+    ✓ 'count>0' count=20
+
+    get_status_duration
+    ✓ 'p(95)<200' p(95)=2.628305
+
+    get_status_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 61      6.29507/s
+    checks_succeeded...: 100.00% 61 out of 61
+    checks_failed......: 0.00%   0 out of 61
+
+    ✓ postLogin - O status deve ser 200
+    ✓ getStatus - O status deve ser 200
+    ✓ /postCadastrarUsuario - O status deve ser 201
+    ✓ /postCriarCategoria - O status deve ser 201
+
+    CUSTOM
+    cad_user_duration..................: avg=111.530215 min=27.0868 med=79.42575 max=293.4953 p(90)=292.9305 p(95)=292.95874
+    cad_user_failed....................: 0.00% 0 out of 20
+    cad_user_reqs......................: 20    2.063958/s
+    criar_categoria_duration...........: avg=2.6573     min=1.0326  med=2.6255   max=4.971    p(90)=3.95777  p(95)=4.250995 
+    criar_categoria_failed.............: 0.00% 0 out of 20
+    criar_categoria_last_body_length...: 46    min=46      max=46
+    criar_categoria_reqs...............: 20    2.063958/s
+    fluxos_completos_sucesso...........: 20    2.063958/s
+    get_status_duration................: avg=1.56455    min=0.5311  med=1.48715  max=4.0154   p(90)=2.43281  p(95)=2.628305 
+    get_status_failed..................: 0.00% 0 out of 20
+
+    HTTP
+    http_req_duration..................: avg=38.04ms    min=531.1µs med=2.82ms   max=293.49ms p(90)=114.87ms p(95)=292.06ms 
+      { expected_response:true }.......: avg=38.04ms    min=531.1µs med=2.82ms   max=293.49ms p(90)=114.87ms p(95)=292.06ms 
+    http_req_failed....................: 0.00% 0 out of 61
+    http_reqs..........................: 61    6.29507/s
+
+    EXECUTION
+    iteration_duration.................: avg=2.11s      min=2.03s   med=2.08s    max=2.3s     p(90)=2.3s     p(95)=2.3s     
+    iterations.........................: 20    2.063958/s
+    vus................................: 5     min=0       max=5 
+    vus_max............................: 5     min=5       max=5 
+
+    NETWORK
+    data_received......................: 19 kB 2.0 kB/s
+    data_sent..........................: 17 kB 1.7 kB/s
+
+
+
+
+running (09.7s), 0/5 VUs, 20 complete and 0 interrupted iterations
+default ✓ [======================================] 5 VUs  8s
+
+C:\projetos\pgats-performance\pgats-performance-trabalho-final\tests>
+
+*****************************************************************************************************************************************************************
+*****************************************************************************************************************************************************************
+*****************************************************************************************************************************************************************
+
+
+C:\projetos\pgats-performance\pgats-performance-trabalho-final\tests>k6 run test2.js
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: test2.js
+        output: -
+
+     scenarios: (100.00%) 5 scenarios, 68 max VUs, 10m30s max duration (incl. graceful stop):
+              * cont_vu: 8 looping VUs for 30s (exec: fluxoAdminFechado, gracefulStop: 30s)
+              * fluxo_aberto_rampa: Up to 10.00 iterations/s for 20s over 3 stages (maxVUs: 10-30, exec: fluxoAdminAberto, gracefulStop: 30s)
+              * ramp_vu: Up to 10 looping VUs for 20s over 3 stages (gracefulRampDown: 5s, exec: fluxoAdminFechado, gracefulStop: 30s)
+              * shared_iter: 200 iterations shared among 10 VUs (maxDuration: 10m0s, exec: fluxoAdminFechado, gracefulStop: 30s)
+              * per_vu: 20 iterations for each of 10 VUs (maxDuration: 10m0s, exec: fluxoAdminFechado, startTime: 5s, gracefulStop: 10s)
+
+
+
+  █ THRESHOLDS 
+
+    cad_user_duration
+    ✗ 'p(95)<500' p(95)=531.089425
+
+    cad_user_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+    criar_categoria_duration
+    ✓ 'p(95)<400' p(95)=153.409375
+
+    criar_categoria_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+    criar_categoria_last_body_length
+    ✓ 'value>0' value=48
+
+    fluxos_completos_sucesso
+    ✓ 'count>0' count=696
+
+    get_status_duration
+    ✓ 'p(95)<200' p(95)=137.83295
+
+    get_status_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2089    41.185661/s
+    checks_succeeded...: 100.00% 2089 out of 2089
+    checks_failed......: 0.00%   0 out of 2089
+
+    ✓ setup: postLogin status 200
+    ✓ getStatus - O status deve ser 200
+    ✓ /postCadastrarUsuario - O status deve ser 201
+    ✓ /postCriarCategoria - O status deve ser 201
+
+    CUSTOM
+    cad_user_duration..................: avg=216.229443 min=18.1394 med=170.2895 max=835.1238 p(90)=443.99725 p(95)=531.089425
+    cad_user_failed....................: 0.00%  0 out of 696
+    cad_user_reqs......................: 696    13.721982/s
+    criar_categoria_duration...........: avg=39.396609  min=0.3062  med=7.06325  max=472.072  p(90)=134.9552  p(95)=153.409375
+    criar_categoria_failed.............: 0.00%  0 out of 696
+    criar_categoria_last_body_length...: 48     min=46        max=48
+    criar_categoria_reqs...............: 696    13.721982/s
+    fluxos_completos_sucesso...........: 696    13.721982/s
+    get_status_duration................: avg=27.763045  min=0       med=5.4452   max=475.3961 p(90)=62.2026   p(95)=137.83295 
+    get_status_failed..................: 0.00%  0 out of 696
+
+    HTTP
+    http_req_duration..................: avg=94.42ms    min=0s      med=27.08ms  max=835.12ms p(90)=346.61ms  p(95)=426.77ms  
+      { expected_response:true }.......: avg=94.42ms    min=0s      med=27.08ms  max=835.12ms p(90)=346.61ms  p(95)=426.77ms  
+    http_req_failed....................: 0.00%  0 out of 2089
+    http_reqs..........................: 2089   41.185661/s
+
+    EXECUTION
+    iteration_duration.................: avg=1.93s      min=23.14ms med=2.23s    max=2.87s    p(90)=2.52s     p(95)=2.54s     
+    iterations.........................: 696    13.721982/s
+    vus................................: 10     min=10        max=43
+    vus_max............................: 48     min=48        max=48
+
+    NETWORK
+    data_received......................: 655 kB 13 kB/s
+    data_sent..........................: 572 kB 11 kB/s
+
+
+
+
+running (00m50.7s), 00/48 VUs, 696 complete and 0 interrupted iterations
+cont_vu            ✓ [======================================] 8 VUs      30s            
+fluxo_aberto_rampa ✓ [======================================] 00/10 VUs  19.8s/20s       02.67 iters/s
+ramp_vu            ✓ [======================================] 00/10 VUs  20s            
+shared_iter        ✓ [======================================] 10 VUs     00m46.6s/10m0s  200/200 shared iters
+per_vu             ✓ [======================================] 10 VUs     00m45.6s/10m0s  200/200 iters, 20 per VU
+ERRO[0050] thresholds on metrics 'cad_user_duration' have been crossed 
+
+
+********************************************************************************************************************************************************************
+********************************************************************************************************************************************************************
+********************************************************************************************************************************************************************
+
+
+C:\projetos\pgats-performance\pgats-performance-trabalho-final\tests>k6 run test4.js
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: test4.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 5 max VUs, 25s max duration (incl. graceful stop):
+              * fluxo_ramp: Up to 5 looping VUs for 20s over 3 stages (gracefulRampDown: 5s, gracefulStop: 30s)
+
+INFO[0003] 201                                           source=console
+INFO[0004] 201                                           source=console
+INFO[0005] 201                                           source=console
+INFO[0005] 201                                           source=console
+INFO[0006] 201                                           source=console
+INFO[0006] 201                                           source=console
+INFO[0007] 201                                           source=console
+INFO[0007] 201                                           source=console
+INFO[0007] 201                                           source=console
+INFO[0008] 201                                           source=console
+INFO[0008] 201                                           source=console
+INFO[0009] 201                                           source=console
+INFO[0009] 201                                           source=console
+INFO[0009] 201                                           source=console
+INFO[0010] 201                                           source=console
+INFO[0010] 201                                           source=console
+INFO[0011] 201                                           source=console
+INFO[0011] 201                                           source=console
+INFO[0011] 201                                           source=console
+INFO[0012] 201                                           source=console
+INFO[0012] 201                                           source=console
+INFO[0013] 201                                           source=console
+INFO[0013] 201                                           source=console
+INFO[0013] 201                                           source=console
+INFO[0014] 201                                           source=console
+INFO[0014] 201                                           source=console
+INFO[0015] 201                                           source=console
+INFO[0015] 201                                           source=console
+INFO[0015] 201                                           source=console
+INFO[0016] 201                                           source=console
+INFO[0016] 201                                           source=console
+INFO[0017] 201                                           source=console
+INFO[0017] 201                                           source=console
+INFO[0017] 201                                           source=console
+INFO[0018] 201                                           source=console
+INFO[0018] 201                                           source=console
+INFO[0019] 201                                           source=console
+INFO[0019] 201                                           source=console
+INFO[0020] 201                                           source=console
+INFO[0021] 201                                           source=console
+
+
+  █ THRESHOLDS 
+
+    cad_user_duration
+    ✓ 'p(95)<500' p(95)=46.00342
+
+    cad_user_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+    criar_categoria_duration
+    ✓ 'p(95)<400' p(95)=3.16787
+
+    criar_categoria_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+    criar_categoria_last_body_length
+    ✓ 'value>0' value=46
+
+    fluxos_completos_sucesso
+    ✓ 'count>0' count=40
+
+    get_status_duration
+    ✓ 'p(95)<200' p(95)=31.229945
+
+    get_status_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 121     5.591019/s
+    checks_succeeded...: 100.00% 121 out of 121
+    checks_failed......: 0.00%   0 out of 121
+
+    ✓ postLogin - O status deve ser 200
+    ✓ getStatus - O status deve ser 200
+    ✓ /postCadastrarUsuario - O status deve ser 201
+    ✓ /postCriarCategoria - O status deve ser 201
+
+    CUSTOM
+    cad_user_duration..................: avg=33.511105 min=25.0884 med=31.98905 max=68.7816 p(90)=39.80623 p(95)=46.00342 
+    cad_user_failed....................: 0.00% 0 out of 40
+    cad_user_reqs......................: 40    1.848271/s
+    criar_categoria_duration...........: avg=1.940015  min=0.6349  med=1.77815  max=5.5285  p(90)=3.03056  p(95)=3.16787  
+    criar_categoria_failed.............: 0.00% 0 out of 40
+    criar_categoria_last_body_length...: 46    min=46       max=46
+    criar_categoria_reqs...............: 40    1.848271/s
+    fluxos_completos_sucesso...........: 40    1.848271/s
+    get_status_duration................: avg=11.569377 min=0.5082  med=1.3098   max=48.7004 p(90)=29.75286 p(95)=31.229945
+    get_status_failed..................: 0.00% 0 out of 40
+
+    HTTP
+    http_req_duration..................: avg=15.58ms   min=508.2µs med=3.14ms   max=68.78ms p(90)=34.86ms  p(95)=38.74ms  
+      { expected_response:true }.......: avg=15.58ms   min=508.2µs med=3.14ms   max=68.78ms p(90)=34.86ms  p(95)=38.74ms  
+    http_req_failed....................: 0.00% 0 out of 121
+    http_reqs..........................: 121   5.591019/s
+
+    EXECUTION
+    iteration_duration.................: avg=2.04s     min=2.02s   med=2.04s    max=2.08s   p(90)=2.07s    p(95)=2.07s    
+    iterations.........................: 40    1.848271/s
+    vus................................: 1     min=0        max=5 
+    vus_max............................: 5     min=5        max=5 
+
+    NETWORK
+    data_received......................: 38 kB 1.8 kB/s
+    data_sent..........................: 33 kB 1.5 kB/s
+
+
+
+
+running (21.6s), 0/5 VUs, 40 complete and 0 interrupted iterations
+fluxo_ramp ✓ [======================================] 0/5 VUs  20s
+
+C:\projetos\pgats-performance\pgats-performance-trabalho-final\tests>
+
+**********************************************************************************************************************************************************************
+**********************************************************************************************************************************************************************
+************************************************************************************************************************************************************************
+
+C:\projetos\pgats-performance\pgats-performance-trabalho-final\tests>k6 run test5.js
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: test5.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 200 max VUs, 1m25s max duration (incl. graceful stop):
+              * endpoint_over_60_rps: Up to 70.00 iterations/s for 55s over 3 stages (maxVUs: 150-200, exec: testEndpointFlow, gracefulStop: 30s)
+
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{endpoint:products}
+    ✗ 'avg<400' avg=623.5ms
+
+    http_req_failed{endpoint:products}
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2875    52.25599/s
+    checks_succeeded...: 100.00% 2875 out of 2875
+    checks_failed......: 0.00%   0 out of 2875
+
+    ✓ setup: postLogin status 200
+    ✓ products: resposta HTTP sem erro 5xx
+
+    HTTP
+    http_req_duration..............: avg=623.29ms min=4.53ms  med=801.81ms max=905.91ms p(90)=809.41ms p(95)=813.46ms
+      { endpoint:products }........: avg=623.5ms  min=50.78ms med=801.81ms max=905.91ms p(90)=809.41ms p(95)=813.46ms
+      { expected_response:true }...: avg=623.29ms min=4.53ms  med=801.81ms max=905.91ms p(90)=809.41ms p(95)=813.46ms
+    http_req_failed................: 0.00%  0 out of 2875
+      { endpoint:products }........: 0.00%  0 out of 2874
+    http_reqs......................: 2875   52.25599/s
+
+    EXECUTION
+    iteration_duration.............: avg=623.87ms min=51.57ms med=802.02ms max=913.49ms p(90)=809.54ms p(95)=813.78ms
+    iterations.....................: 2874   52.237814/s
+    vus............................: 0      min=0         max=59 
+    vus_max........................: 150    min=150       max=150
+
+    NETWORK
+    data_received..................: 11 MB  199 kB/s
+    data_sent......................: 270 kB 4.9 kB/s
+
+
+
+
+running (0m55.0s), 000/150 VUs, 2874 complete and 0 interrupted iterations
+endpoint_over_60_rps ✓ [======================================] 000/150 VUs  55s  01.53 iters/s
+ERRO[0055] thresholds on metrics 'http_req_duration{endpoint:products}' have been crossed 
+
+C:\projetos\pgats-performance\pgats-performance-trabalho-final\tests>
+
